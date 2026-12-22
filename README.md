@@ -31,6 +31,10 @@ M5 (RK3576) ──串口──► H750 (网关/车体EKF) ──CAN──► N32
 
 N32G452 是相对 STM32 执行方案的实际选型：**它带 FPU，而且在当时的项目条件下更经济**。更多选型理由、方案代价和“设计目标/单项结果/未验证事项”的区分见 [`docs/ENGINEERING_DECISIONS.md`](docs/ENGINEERING_DECISIONS.md)。
 
+## 项目复盘中的重要教训
+
+驱动板多次损坏、现场光照影响识别，以及 H750 上 SPI/Flash 与光流计资源冲突，都是备赛过程中暴露出的重大工程风险。快速刹停浪涌和静电冲击是项目组对驱动板损坏的怀疑因素，尚无充分测量确认唯一根因。复盘的方向是优先采用成熟方案、尽早验证电源/ESD/接口资源、给相机配合补光，并让传统视觉承担可建模的主任务、YOLO 补充歪放和复杂背景等难例。详细经过、代价和未验证建议见 [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md)。
+
 ---
 
 ## 关键功能模块
@@ -98,6 +102,7 @@ LabelMe 标注 → dataset_builder.py 转 YOLO → train_npu.py GPU 训练 (plot
 |------|------|
 | [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) | 项目现状、未参加初赛及比赛验证边界 |
 | [`docs/ENGINEERING_DECISIONS.md`](docs/ENGINEERING_DECISIONS.md) | M5/H750/N32、通信、视觉、定位与启动设计的理由和代价 |
+| [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md) | 驱动板可靠性、补光、传统视觉/YOLO、光流计与 MCU 资源冲突复盘 |
 | [`boot/README.md`](boot/README.md) | M5 framebuffer 开机显示、MPP/RGA 硬件管线和准备任务接口 |
 | [`docs/M5_H750_UART_Protocol.md`](docs/M5_H750_UART_Protocol.md) | M5↔H750 串口协议 |
 | [`docs/CAN_PROTOCOL_SPEC.md`](docs/CAN_PROTOCOL_SPEC.md) | CAN 2.0A 完整协议规范 |
