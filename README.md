@@ -62,7 +62,7 @@ NanoPi M5 的启动显示实现已整理在 [`boot/`](boot/README.md)：MPP 硬�
 
 ## 相关硬件项目：M.2 E-Key 无线网卡转接板
 
-为减少市售 NanoPi M5 无线网卡转接板的溢价，项目组另行设计了一块 M.2 E-Key 转接板，并以独立仓库发布：[`nano-pi5-m2-wireless-card`](https://github.com/AAAzhengdianmoney/nano-pi5-m2-wireless-card)。该 PCB **尚未实物验证**，不能视为已可制造或已能在 M5 上稳定工作。
+为减少市售 NanoPi M5 无线网卡转接板的溢价与方便无线调试，项目组另行设计了一块 M.2 E-Key 转接板，并以独立仓库发布：[`nano-pi5-m2-wireless-card`](https://github.com/AAAzhengdianmoney/nano-pi5-m2-wireless-card)。该 PCB **尚未实物验证**，不能视为已可制造或已能在 M5 上稳定工作。
 
 ## 训练流水线
 
