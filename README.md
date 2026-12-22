@@ -20,10 +20,16 @@ M5 (RK3576) ──串口──► H750 (网关/车体EKF) ──CAN──► N32
 ```
 
 - **M5**：唯一决策者。摄像头（eye-in-hand）画面 → 检测/判色/对准 → 算世界坐标 / 关节坐标 → 下发指令，等回执。
-- **H750**：网关 + 车体 EKF 定位（±2mm），转发臂指令。
+- **H750**：网关 + 车体 EKF 定位（±2 mm 设计目标，未完成整车验证），转发臂指令。
 - **臂 MCU（N32G452）**：纯执行 + AS5600 磁编码器闭环，不做视觉/决策。
 - 串口协议：下行 `MOVE x,y` / `ARM θ,L,Z,grip`，上行 `POS x,y,angle` / `ARMPOS` / `ARMDONE`。
 - 竞赛流程目前为方案设计，实际参赛验证状态见 [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)。
+
+### 为什么采用这套分层
+
+这套架构是为了把三种不同性质的任务分开：M5 负责相机、视觉、地图和高层决策；H750 负责需要稳定周期的车体状态估计与运动控制；N32G452 节点靠近电机和机械臂，负责局部执行。这样 Linux 上的视觉/界面负载不用直接控制每个电机，执行节点也不必运行整套视觉软件。代价是必须维护 UART/CAN 协议、不同 MCU 固件和跨层故障处理。
+
+N32G452 是相对 STM32 执行方案的实际选型：**它带 FPU，而且在当时的项目条件下更经济**。更多选型理由、方案代价和“设计目标/单项结果/未验证事项”的区分见 [`docs/ENGINEERING_DECISIONS.md`](docs/ENGINEERING_DECISIONS.md)。
 
 ---
 
@@ -91,6 +97,7 @@ LabelMe 标注 → dataset_builder.py 转 YOLO → train_npu.py GPU 训练 (plot
 | 文件 | 内容 |
 |------|------|
 | [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) | 项目现状、未参加初赛及比赛验证边界 |
+| [`docs/ENGINEERING_DECISIONS.md`](docs/ENGINEERING_DECISIONS.md) | M5/H750/N32、通信、视觉、定位与启动设计的理由和代价 |
 | [`boot/README.md`](boot/README.md) | M5 framebuffer 开机显示、MPP/RGA 硬件管线和准备任务接口 |
 | [`docs/M5_H750_UART_Protocol.md`](docs/M5_H750_UART_Protocol.md) | M5↔H750 串口协议 |
 | [`docs/CAN_PROTOCOL_SPEC.md`](docs/CAN_PROTOCOL_SPEC.md) | CAN 2.0A 完整协议规范 |
