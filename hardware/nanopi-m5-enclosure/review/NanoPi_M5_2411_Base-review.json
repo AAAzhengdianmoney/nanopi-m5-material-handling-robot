@@ -1,0 +1,68 @@
+{
+  "file": "NanoPi_M5_2411_Base.SLDPRT",
+  "bbox_mm": [
+    -9.0,
+    -7.0,
+    0.0,
+    99.0,
+    69.0,
+    29.0
+  ],
+  "solid_bodies": 1,
+  "open_warnings": 0,
+  "features": [
+    {
+      "name": "Floor 2.5 mm",
+      "type": "Extrusion",
+      "profiles": [
+        {
+          "name": "Floor 2.5 mm - profile",
+          "constrained_status": 2,
+          "relations": 0,
+          "driving_sketch_dimensions": []
+        }
+      ]
+    },
+    {
+      "name": "Corner towers and I-O reliefs",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Corner towers and I-O reliefs - profile",
+          "constrained_status": 2,
+          "relations": 0,
+          "driving_sketch_dimensions": []
+        }
+      ]
+    },
+    {
+      "name": "PCB supports 84 x 44 mm",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "PCB supports 84 x 44 mm - profile",
+          "constrained_status": 2,
+          "relations": 0,
+          "driving_sketch_dimensions": []
+        }
+      ]
+    },
+    {
+      "name": "Lid screw pilots DIA 2.65",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Lid screw pilots DIA 2.65 - profile",
+          "constrained_status": 2,
+          "relations": 0,
+          "driving_sketch_dimensions": []
+        }
+      ]
+    }
+  ],
+  "previews": [
+    "NanoPi_M5_2411_Base-isometric.png",
+    "NanoPi_M5_2411_Base-board-plan.png",
+    "NanoPi_M5_2411_Base-port-side.png"
+  ]
+}

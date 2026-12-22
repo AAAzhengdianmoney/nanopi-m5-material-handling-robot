@@ -1,0 +1,56 @@
+{
+  "file": "NanoPi_M5_2411_Lid.SLDPRT",
+  "bbox_mm": [
+    -9.0,
+    -7.0,
+    0.0,
+    99.0,
+    69.0,
+    2.4
+  ],
+  "solid_bodies": 1,
+  "open_warnings": 0,
+  "features": [
+    {
+      "name": "Vented lid plate 2.4 mm",
+      "type": "Extrusion",
+      "profiles": [
+        {
+          "name": "Vented lid plate 2.4 mm - profile",
+          "constrained_status": 2,
+          "relations": 0,
+          "driving_sketch_dimensions": []
+        }
+      ]
+    },
+    {
+      "name": "Cover screw clearance DIA 3.4",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Cover screw clearance DIA 3.4 - profile",
+          "constrained_status": 2,
+          "relations": 0,
+          "driving_sketch_dimensions": []
+        }
+      ]
+    },
+    {
+      "name": "Fourteen ventilation slots",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Fourteen ventilation slots - profile",
+          "constrained_status": 2,
+          "relations": 0,
+          "driving_sketch_dimensions": []
+        }
+      ]
+    }
+  ],
+  "previews": [
+    "NanoPi_M5_2411_Lid-isometric.png",
+    "NanoPi_M5_2411_Lid-board-plan.png",
+    "NanoPi_M5_2411_Lid-port-side.png"
+  ]
+}

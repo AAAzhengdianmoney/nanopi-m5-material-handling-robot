@@ -1,0 +1,22 @@
+{
+  "file": "NanoPi_M5_2411_Base_v4.SLDPRT",
+  "bbox_mm": [
+    -9.0,
+    -7.0,
+    0.0,
+    99.0,
+    69.0,
+    29.0
+  ],
+  "solid_bodies": 1,
+  "open_warnings": 0,
+  "cut": "CSI0 slot 16.8 x 2.1",
+  "profile": "CSI0 slot 16.8 x 2.1 - profile",
+  "constrained_status": 2,
+  "previews": [
+    "NanoPi_M5_2411_Base_v4-isometric.png",
+    "NanoPi_M5_2411_Base_v4-ribbon-face.png",
+    "NanoPi_M5_2411_Base_v4-board-plan.png",
+    "NanoPi_M5_2411_Base_v4-card-face.png"
+  ]
+}

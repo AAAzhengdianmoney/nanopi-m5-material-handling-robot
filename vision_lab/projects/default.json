@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "name": "default",
+  "classes": [],
+  "plugins": [
+    {
+      "id": "color_lab#1",
+      "type": "color_lab",
+      "enabled": false,
+      "params": {
+        "protos": "",
+        "max_dist": 41.0,
+        "min_area": 6380,
+        "proc_width": 640
+      }
+    },
+    {
+      "id": "color_hsv#1",
+      "type": "color_hsv",
+      "enabled": true,
+      "params": {
+        "label": "target",
+        "h_min": 17,
+        "h_max": 54,
+        "s_min": 63,
+        "v_min": 77,
+        "min_area": 730
+      }
+    },
+    {
+      "id": "yolo#1",
+      "type": "yolo",
+      "enabled": false,
+      "params": {
+        "model": "D:\\Projects\\nano-pi5-vision\\runs\\material_color6\\weights\\best.pt",
+        "conf": 0.15,
+        "iou": 0.39,
+        "class_filter": "",
+        "max_dets": 30
+      }
+    }
+  ]
+}

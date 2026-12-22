@@ -1,0 +1,5 @@
+# NanoPi M5 2411 bare-board enclosure — v1
+
+Two FDM parts: a base with a floor, perimeter walls interrupted at interface groups, and four PCB supports matching the 84 × 44 mm mounting pattern; a removable ventilated lid with screws separate from PCB mounting. Grouped, rim-open cutouts give plug overmolds tolerance and avoid long print bridges. PCB sits on four supports with screw bosses and a relief for bottom-mounted components. No added heatsink, SSD, or fan is included. Prototype clearances are subject to physical fit. The source DXF will not be modified.
+
+CAD dimensions (mm): outside 108 × 76; fitted height 31.4; base floor 2.5; PCB support height 5.0 above floor; lid 2.4. Four shell fasteners lie outside the board outline. Nominal M3 with 2.65 mm printed pilots and 3.4 mm cap clearances; PCB screw diameter needs physical confirmation. Board top height assumes 1.6 mm PCB. The grouped IO opening includes the full y+ connector row, side-switch relief, microSD relief, and lower edge relief.

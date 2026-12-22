@@ -1,0 +1,81 @@
+{
+  "file": "NanoPi_M5_2411_Base_v2.SLDPRT",
+  "bbox_mm": [
+    -9.0,
+    -7.0,
+    0.0,
+    99.0,
+    69.0,
+    29.0
+  ],
+  "solid_bodies": 1,
+  "open_warnings": 0,
+  "features": [
+    {
+      "name": "Floor 2.5 mm",
+      "type": "Extrusion",
+      "profiles": [
+        {
+          "name": "Floor 2.5 mm - profile",
+          "constrained_status": 2
+        }
+      ]
+    },
+    {
+      "name": "Corner towers and I-O reliefs",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Corner towers and I-O reliefs - profile",
+          "constrained_status": 2
+        }
+      ]
+    },
+    {
+      "name": "PCB supports 84 x 44 mm",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "PCB supports 84 x 44 mm - profile",
+          "constrained_status": 2
+        }
+      ]
+    },
+    {
+      "name": "Lid screw pilots DIA 2.65",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Lid screw pilots DIA 2.65 - profile",
+          "constrained_status": 2
+        }
+      ]
+    },
+    {
+      "name": "Recessed connector panel 1.8 mm",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Recessed connector panel 1.8 mm - profile",
+          "constrained_status": 2
+        }
+      ]
+    },
+    {
+      "name": "Six I-O openings",
+      "type": "ICE",
+      "profiles": [
+        {
+          "name": "Six I-O openings - profile",
+          "constrained_status": 2
+        }
+      ]
+    }
+  ],
+  "previews": [
+    "NanoPi_M5_2411_Base_v2-isometric.png",
+    "NanoPi_M5_2411_Base_v2-board-plan.png",
+    "NanoPi_M5_2411_Base_v2-port-side.png",
+    "NanoPi_M5_2411_Base_v2-connector-face.png"
+  ]
+}

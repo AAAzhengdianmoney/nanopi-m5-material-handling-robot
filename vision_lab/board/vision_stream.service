@@ -1,0 +1,12 @@
+[Unit]
+Description=VisionLab MJPEG stream (camera -> :8091)
+After=network.target
+
+[Service]
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/npu_env/bin/python /home/pi/vision_stream.py --width 1280 --height 720 --quality 75 --fps 30 --pattern-fallback
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

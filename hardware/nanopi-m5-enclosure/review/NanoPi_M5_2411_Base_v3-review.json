@@ -1,0 +1,95 @@
+{
+  "file": "NanoPi_M5_2411_Base_v3.SLDPRT",
+  "bbox_mm": [
+    -9.0,
+    -7.0,
+    0.0,
+    99.0,
+    69.0,
+    29.0
+  ],
+  "solid_bodies": 1,
+  "open_warnings": 0,
+  "features": [
+    {
+      "name": "Floor 2.5 mm",
+      "type": "Extrusion",
+      "profile": "Floor 2.5 mm - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "Corner towers and I-O reliefs",
+      "type": "ICE",
+      "profile": "Corner towers and I-O reliefs - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "PCB supports 84 x 44 mm",
+      "type": "ICE",
+      "profile": "PCB supports 84 x 44 mm - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "Lid screw pilots DIA 2.65",
+      "type": "ICE",
+      "profile": "Lid screw pilots DIA 2.65 - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "Recessed connector panel 1.8 mm",
+      "type": "ICE",
+      "profile": "Recessed connector panel 1.8 mm - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "Six I-O openings",
+      "type": "ICE",
+      "profile": "Six I-O openings - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "Close three grouped side reliefs",
+      "type": "ICE",
+      "profile": "Close three grouped side reliefs - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "DSI and CSI1 slots 16.8 x 2.1",
+      "type": "ICE",
+      "profile": "DSI and CSI1 slots 16.8 x 2.1 - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "USER and POWER access DIA 3.2",
+      "type": "ICE",
+      "profile": "USER and POWER access - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "microSD recessed throat stock",
+      "type": "ICE",
+      "profile": "microSD recessed throat stock - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "microSD slot 13.5 x 2.8",
+      "type": "ICE",
+      "profile": "microSD slot 13.5 x 2.8 - profile",
+      "constrained_status": 2
+    },
+    {
+      "name": "microSD outer access recess",
+      "type": "ICE",
+      "profile": "microSD outer access recess - profile",
+      "constrained_status": 2
+    }
+  ],
+  "previews": [
+    "NanoPi_M5_2411_Base_v3-isometric.png",
+    "NanoPi_M5_2411_Base_v3-board-plan.png",
+    "NanoPi_M5_2411_Base_v3-port-side.png",
+    "NanoPi_M5_2411_Base_v3-connector-face.png",
+    "NanoPi_M5_2411_Base_v3-ribbon-face.png",
+    "NanoPi_M5_2411_Base_v3-card-face.png"
+  ]
+}

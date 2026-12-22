@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+
+# 模型 & 数据 (体积大, 不提交)
+models/
+export/
+data/
+*.pt
+*.onnx
+*.rknn
+*.npz
+*.npy
+tools/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+Thumbs.db
+*.log
+
+# 文档生成脚本 (不提交, 只提交产出)
+docs/generate_can_doc.py
+docs/generate_team_flow.py
+
+# 本地虚拟环境 & 训练产物 & 数据集 (体积大/可再生成, 不提交)
+rknn_env/
+runs/
+runs_wsl/
+yolo_dataset/
+merge_src/
+_sample_*.png
+
+# Word 临时锁文件 & 截图
+~$*.docx
+docs/截图*.png
+docs/*.docx.tmp
+
+# 本地环境笔记 (含内网 SSH 口令, 不提交)
+CLAUDE.md
+
+# 训练进度导出 (运行时产物)
+train_progress.json
+
+# 可视化头脑风暴产物 (mockup, 不提交)
+.superpowers/
+
+# VisionLab 采集数据集 / 本地素材 (体积大, 不提交)
+datasets/
+m5_color_labeled/

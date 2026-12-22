@@ -1,0 +1,15 @@
+[Unit]
+Description=NanoPi M5 framebuffer boot display and preparation tasks
+After=hdmi-edid-override.service
+Before=getty@tty1.service
+
+[Service]
+Type=simple
+User=pi
+SupplementaryGroups=video render
+ExecStart=/usr/local/bin/boot-display.sh
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+# V2 I/O face
+
+Replace the 92 mm rear opening with six individually positioned openings in a 1.8 mm wall between Y=65.4 and 67.2 mm. The XY port centers come from the supplied DXF and are cross-checked against the photo; use photo-based and family-drawing allowances, not purported exact Z values. Retain the v1 envelope, cover, floor, side reliefs and fastener geometry. A common opening would be easier to print but less protective; the fitted row is the selected option. Small corner truncations, 1.29 mm minimum port-to-port ligament, and a face closer to the connector noses than the outside of the case make a first-fit print practical. Do not overwrite any v1 files.

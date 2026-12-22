@@ -1,0 +1,12 @@
+[Unit]
+Description=VisionLab board-side single-frame NPU inference (:8092)
+After=network.target
+
+[Service]
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/npu_env/bin/python /home/pi/vision_npu_once.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
