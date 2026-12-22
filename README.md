@@ -19,10 +19,10 @@ M5 (RK3576) ──串口──► H750 (网关/车体EKF) ──CAN──► N32
      ◄── ARMPOS/回执 ─── H750 ◄────── 反馈 ─── 臂MCU ─────┴──► 编码器闭环
 ```
 
-- **M5**：唯一决策者。摄像头（eye-in-hand）画面 → 检测/判色/对准 → 算世界坐标 / 关节坐标 → 下发指令，等回执。
+- **M5**：设计上的高层决策者。负责相机画面、视觉检测/判色、地图与路径目标；当前公开串口代码可下发 `MOVE`、`STOP`、`OFFSET`。关节坐标到 `ARM/ARMI` 的完整指令链仍属规划/待接线。
 - **H750**：网关 + 车体 EKF 定位（±2 mm 设计目标，未完成整车验证），转发臂指令。
 - **臂 MCU（N32G452）**：纯执行 + AS5047P 磁式绝对角度编码器反馈；相对早期 AS5600 方案属于硬件/接口改型，为改善旋转轴动态响应而采用，需配套 SPI 驱动和角度映射标定，不是直接插拔兼容替换。不做视觉/决策。
-- 串口协议：下行 `MOVE x,y` / `ARM θ,L,Z,grip`，上行 `POS x,y,angle` / `ARMPOS` / `ARMDONE`。
+- **M5↔H750 串口已实现的指令**：下行 `MOVE x,y`、`STOP`、`OFFSET dx,dy,inpos`；上行 `POS x,y,angle`。`ARM/ARMI`、`ARMPOS`、`ARMDONE` 属于规划/早期文档接口，当前公开 H750 串口解析器尚未实现完整机械臂命令闭环。
 - 竞赛流程目前为方案设计，实际参赛验证状态见 [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)。
 
 ### 为什么采用这套分层
@@ -54,7 +54,11 @@ N32G452 是相对 STM32 执行方案的实际选型：**它带 FPU，而且在�
 
 ## MCU 固件
 
-公开仓库现已包含 H750 主控与 N32G452 电机执行层源码，见 [`firmware/README.md`](firmware/README.md)。H750 工程涵盖 M5 指令解析、FDCAN 底盘控制、PMW3901/AK09911C 与位姿跟踪；N32 工程涵盖 TMC2209、AS5047P、四轮运动学、CAN、PID、速度斜坡和保护。**项目组确认，最终版 H750/N32 固件可通过 CAN 指令让底盘前进和后退。**这项动作能力不等于抓放、定位精度或完整比赛流程已验证。源码目录不含本机生成的 ELF/HEX/对象文件；N32 工程依赖未捆绑的官方 SDK。各自构建和烧录验证状态见工程说明，**单独编译成功不代表整车联调或比赛验证成功**。
+公开仓库现已包含 H750 主控与 N32G452 电机执行层源码，见 [`firmware/README.md`](firmware/README.md)。H750 工程涵盖 M5 指令解析、FDCAN 底盘控制、PMW3901/AK09911C 与位姿跟踪；N32 工程涵盖 TMC2209、AS5047P、四轮运动学、CAN、PID、速度斜坡和保护。项目组确认**曾有一套配套的最后版 H750/N32 固件可通过 CAN 让底盘前进和后退**，但那套运行固件的版本标识没有完整归档；当前公开的 H750/N32 源码快照有协议差异，**不可直接假定可混搭复现**。这项动作能力不等于抓放、定位精度或完整比赛流程已验证。源码目录不含本机生成的 ELF/HEX/对象文件；N32 工程依赖未捆绑的官方 SDK。
+
+第一次上手、上电安全顺序、CAN 快照兼容性、静态审查发现的运动风险和待硬件验证项目，见 [`docs/BRINGUP_AND_REVIEW.md`](docs/BRINGUP_AND_REVIEW.md)。
+
+> **H750 上电安全：**当前归档的 H750 源码会在启动后自动清除 CAN 故障锁存，并让底盘前进/后退、机械臂伸缩机构往返自检。第一次接电机前必须抬起车轮、限流、清空运动范围，并准备独立硬件急停；详情见 [`docs/BRINGUP_AND_REVIEW.md`](docs/BRINGUP_AND_REVIEW.md)。
 
 ## 开机显示与后台准备
 
@@ -110,7 +114,8 @@ LabelMe 标注 → dataset_builder.py 转 YOLO → train_npu.py GPU 训练 (plot
 |------|------|
 | [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) | 项目现状、未参加初赛及比赛验证边界 |
 | [`docs/ENGINEERING_DECISIONS.md`](docs/ENGINEERING_DECISIONS.md) | M5/H750/N32、通信、视觉、定位与启动设计的理由和代价 |
-| [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md) | 驱动板可靠性、补光、传统视觉/YOLO、光流计与 MCU 资源冲突复盘 |
+| [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md) | 硬件与现场复盘 |
+| [`docs/BRINGUP_AND_REVIEW.md`](docs/BRINGUP_AND_REVIEW.md) | 新成员上手、上电安全、CAN 兼容与审查风险清单 |
 | [`boot/README.md`](boot/README.md) | M5 framebuffer 开机显示、MPP/RGA 硬件管线和准备任务接口 |
 | [`docs/M5_H750_UART_Protocol.md`](docs/M5_H750_UART_Protocol.md) | M5↔H750 串口协议 |
 | [`docs/CAN_PROTOCOL_SPEC.md`](docs/CAN_PROTOCOL_SPEC.md) | CAN 2.0A 完整协议规范 |

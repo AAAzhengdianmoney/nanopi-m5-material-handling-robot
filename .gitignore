@@ -14,7 +14,8 @@ data/
 *.rknn
 *.npz
 *.npy
-tools/
+# Root-level tools directory (model/conversion utilities)
+/tools/
 
 # IDE
 .vscode/
