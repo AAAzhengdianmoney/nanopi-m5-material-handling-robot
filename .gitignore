@@ -54,5 +54,14 @@ train_progress.json
 .superpowers/
 
 # VisionLab 采集数据集 / 本地素材 (体积大, 不提交)
-datasets/
 m5_color_labeled/
+
+# MCU firmware build outputs
+firmware/**/build/
+firmware/**/Objects/
+firmware/**/Listings/
+firmware/**/*.elf
+firmware/**/*.axf
+firmware/**/*.hex
+firmware/**/*.bin
+firmware/**/*.map

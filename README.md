@@ -52,6 +52,10 @@ N32G452 是相对 STM32 执行方案的实际选型：**它带 FPU，而且在�
 | **部署到 M5** | `m5_deploy.py` | SFTP 上传模型 + 改配置 + 重启服务 |
 | **训练进度可视化** | `progress_server.py` `train_progress.html` | results.csv → JSON → 网页实时曲线 |
 
+## MCU 固件
+
+公开仓库现已包含 H750 主控与 N32G452 电机执行层源码，见 [`firmware/README.md`](firmware/README.md)。H750 工程涵盖 M5 指令解析、FDCAN 底盘控制、PMW3901/AK09911C 与位姿跟踪；N32 工程涵盖 TMC2209、AS5047P、四轮运动学、CAN、PID、速度斜坡和保护。源码目录不含本机生成的 ELF/HEX/对象文件；N32 工程依赖未捆绑的官方 SDK。各自构建和烧录验证状态见工程说明，**单独编译成功不代表整车联调或比赛验证成功**。
+
 ## 开机显示与后台准备
 
 NanoPi M5 的启动显示实现已整理在 [`boot/`](boot/README.md)：MPP 硬件解码 + RGA 硬件缩放/颜色转换，动画播放期间并行运行 `prepare.d/` 准备任务，任务状态由 framebuffer 就绪页显示。该模块已在一块 RK3576 NanoPi M5 上验证播放和任务编排；完整比赛系统仍未参加初赛，**不能据此推断整车比赛方案已验证**。
